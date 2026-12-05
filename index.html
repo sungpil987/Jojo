@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c1017" />
+    <meta name="description" content="다섯 영웅을 이끌고 잿빛 협곡을 돌파하는 판타지 자동 턴제 RPG 프로토타입" />
+    <title>ASHEN CROWN — 잿빛 협곡</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-frame">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="애쉬 크라운 홈">
+          <span class="brand-mark">AC</span>
+          <span class="brand-wordmark"><strong>ASHEN CROWN</strong><small>THE LAST EMBER</small></span>
+        </a>
+        <nav class="top-nav" aria-label="주 메뉴">
+          <a class="nav-link active" href="#adventure">모험</a>
+          <a class="nav-link" href="#party">영웅</a>
+          <a class="nav-link" href="#records">기록</a>
+        </nav>
+        <div class="resources">
+          <div class="resource"><span class="resource-glyph ember">✦</span><span id="gold-count">240</span><button class="resource-plus" aria-label="골드 정보">+</button></div>
+          <div class="resource"><span class="resource-glyph stamina">◆</span><span>18<span class="resource-muted"> / 30</span></span><button class="resource-plus" aria-label="행동력 정보">+</button></div>
+          <button class="profile-button" aria-label="프로필"><span>피</span><i></i></button>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="page-heading" id="adventure">
+          <div class="heading-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> ADVENTURE · CHAPTER 01</div>
+            <h1>잿빛 협곡 <span>ASHEN GORGE</span></h1>
+            <p>꺼져가는 불꽃을 따라, 왕국의 경계 너머로.</p>
+          </div>
+          <div class="stage-progress" aria-label="스테이지 진행도">
+            <div class="progress-label"><span>챕터 진행도</span><strong>1 / 8</strong></div>
+            <div class="progress-track"><i></i></div>
+          </div>
+        </section>
+
+        <section class="battle-layout" aria-label="전투">
+          <div class="battle-main">
+            <div class="battle-topline">
+              <div class="stage-chip"><span class="stage-star">✦</span><span><b>STAGE 1-1</b><small>무너진 초소</small></span></div>
+              <div class="wave-readout"><span class="wave-dot"></span><span id="wave-label">WAVE 1</span><span class="wave-divider">/</span><span>2</span></div>
+              <div class="battle-options">
+                <button id="speed-button" class="small-control" type="button" aria-label="전투 속도 변경">×1</button>
+                <button id="auto-button" class="small-control auto-control" type="button" aria-pressed="false"><span class="auto-indicator"></span> 자동</button>
+                <button id="reset-button" class="icon-control" type="button" aria-label="전투 다시 시작" title="전투 다시 시작">↻</button>
+              </div>
+            </div>
+
+            <div class="arena" id="arena">
+              <div class="arena-sky"></div>
+              <div class="arena-moon"></div>
+              <div class="ruin ruin-left"><i></i><i></i><i></i></div>
+              <div class="ruin ruin-right"><i></i><i></i><i></i></div>
+              <div class="mountain mountain-back"></div>
+              <div class="mountain mountain-front"></div>
+              <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="arena-vignette"></div>
+              <div class="battle-banner" id="battle-banner"><span>전투 준비</span></div>
+              <div class="combatants">
+                <div class="side-label ally-label"><span class="side-mark"></span> CROWN GUARD</div>
+                <div class="hero-formation" id="hero-formation"></div>
+                <div class="enemy-formation" id="enemy-formation"></div>
+                <div class="side-label enemy-label">ASHEN LEGION <span class="side-mark enemy-mark"></span></div>
+              </div>
+              <div class="arena-ground"></div>
+              <div class="arena-caption"><span>THE FRONTIER</span><span>—</span><span>왕국 북부 경계</span></div>
+            </div>
+
+            <div class="initiative-bar">
+              <div class="initiative-title"><span class="initiative-icon">↗</span><span>행동 순서</span></div>
+              <div class="initiative-list" id="initiative-list" aria-label="예상 행동 순서"></div>
+              <div class="round-count">라운드 <b id="round-count">1</b></div>
+            </div>
+
+            <section class="battle-dock" id="party">
+              <div class="party-column">
+                <div class="dock-heading"><span>출전 영웅</span><span class="party-count"><b id="alive-count">5</b> / 5</span></div>
+                <div class="party-roster" id="party-roster"></div>
+              </div>
+              <div class="command-column">
+                <div class="active-summary">
+                  <span class="turn-pulse"></span>
+                  <div><small id="turn-hint">다음 행동</small><strong id="active-name">전투 준비</strong></div>
+                  <span class="active-role" id="active-role">—</span>
+                </div>
+                <div class="command-row">
+                  <button class="command-button basic-command" id="attack-button" type="button" disabled>
+                    <span class="command-key">A</span><span class="command-text"><strong>기본 공격</strong><small>선택한 적을 공격</small></span><span class="command-arrow">↗</span>
+                  </button>
+                  <button class="command-button skill-command" id="skill-button" type="button" disabled>
+                    <span class="skill-glyph" id="skill-glyph">✧</span><span class="command-text"><strong id="skill-name">영웅 스킬</strong><small id="skill-description">행동 가능한 영웅의 스킬</small></span><span class="skill-cooldown" id="skill-cooldown"></span>
+                  </button>
+                  <button class="command-button pass-command" id="pass-button" type="button" disabled aria-label="행동 넘기기">넘기기 <span>›</span></button>
+                </div>
+                <div class="target-hint" id="target-hint">적을 선택한 뒤 공격하거나 스킬을 사용해.</div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="battle-aside">
+            <section class="aside-card objective-card">
+              <div class="aside-eyebrow">MISSION</div>
+              <h2>초소를 되찾아라</h2>
+              <p>협곡을 점거한 잿빛 군단을 물리치고 북부 관문을 확보한다.</p>
+              <div class="objective-list"><div><span class="objective-check" id="objective-defeat">○</span><span>적 전원 처치</span><b id="objective-progress">0 / 2</b></div><div><span class="objective-check">○</span><span>영웅 생존</span><b>보너스</b></div></div>
+              <div class="reward-strip"><span class="reward-coin">✦</span><span><small>첫 클리어 보상</small><strong>+120 골드</strong></span><span class="reward-lock">◈</span></div>
+            </section>
+            <section class="aside-card log-card" id="records">
+              <div class="log-heading"><div><div class="aside-eyebrow">BATTLE LOG</div><h2>전투 기록</h2></div><span class="live-tag"><i></i> LIVE</span></div>
+              <div class="battle-log" id="battle-log" aria-live="polite"><div class="log-empty">전투가 시작되면 기록이 여기에 표시돼.</div></div>
+            </section>
+            <section class="aside-tip"><span class="tip-mark">✧</span><p><b>전술 팁</b> 영웅마다 스킬의 역할이 달라. 회복과 방어를 적의 강한 공격 전에 써봐.</p></section>
+          </aside>
+        </section>
+
+        <footer class="footer-note"><span>ASHEN CROWN <i>·</i> PROTOTYPE 0.1</span><span>불씨는 아직 꺼지지 않았다.</span></footer>
+      </main>
+    </div>
+
+    <div class="result-overlay" id="result-overlay" hidden>
+      <div class="result-panel"><div class="result-sigil" id="result-sigil">✦</div><div class="eyebrow" id="result-eyebrow">VICTORY</div><h2 id="result-title">초소를 되찾았다</h2><p id="result-copy">협곡에 왕국의 깃발이 다시 올랐어.</p><div class="result-rewards" id="result-rewards"></div><button class="primary-button" id="result-button" type="button">다시 모험하기 <span>→</span></button></div>
+    </div>
+    <script src="game.js" defer></script>
+  </body>
+</html>
