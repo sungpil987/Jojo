@@ -231,6 +231,7 @@ func _load_state() -> void:
 		gold = int(data.get("gold",gold)); rubies = int(data.get("rubies",rubies))
 		selected_hero = clampi(int(data.get("hero",selected_hero)),0,HEROES.size()-1)
 		selected_floor = int(data.get("floor",selected_floor))
+		screen = clampi(int(data.get("screen",screen)),0,5)
 
 func _draw_codex() -> void:
 	_draw_text("영웅 도감", 72, 158, 31, PALE)
@@ -386,7 +387,7 @@ func _handle_tap(point: Vector2) -> void:
 	if screen == 5 and Rect2(109,297,420,330).has_point(p):
 		var col := int((p.x-109)/151); var row := int((p.y-297)/173)
 		var ix := row*3+col
-		if ix >= 0 and ix < HEROES.size(): selected_hero = ix
+		if ix >= 0 and ix < HEROES.size(): selected_hero = ix; _save_state()
 	elif screen == 0 and Rect2(1300,680,245,110).has_point(p):
 		screen=1; _start_battle()
 	elif screen == 1 and (Rect2(1260,650,240,80).has_point(p) or Rect2(1030,330,450,300).has_point(p)):
