@@ -28,7 +28,7 @@ jobs:
       - name: Set up Godot export templates
         run: |
           GODOT_VERSION="4.7.2"
-          TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/4.7.2.stable.official.ed1daf0bf"
+          TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/4.7.2.stable"
           mkdir -p "$TEMPLATE_DIR"
           curl -L --fail --retry 3 "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" -o /tmp/godot-templates.tpz
           unzip -q /tmp/godot-templates.tpz -d /tmp/godot-templates
