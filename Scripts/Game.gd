@@ -27,6 +27,7 @@ var player_hp := 100
 var gold := 12450
 var rubies := 320
 var turns := 0
+var battle_clock := 0.0
 var battle := false
 var auto_battle := false
 var speed_two := false
@@ -40,6 +41,11 @@ func _ready() -> void:
 	queue_redraw()
 
 func _process(delta: float) -> void:
+	if battle and auto_battle:
+		battle_clock += delta * (2.0 if speed_two else 1.0)
+		if battle_clock >= 0.95:
+			battle_clock = 0.0
+			_use_skill()
 	if notice_time > 0:
 		notice_time -= delta
 		queue_redraw()
@@ -401,6 +407,7 @@ func _handle_tap(point: Vector2) -> void:
 
 func _start_battle() -> void:
 	battle = true
+	battle_clock = 0.0
 	wave = 1
 	enemy_hp = 100
 	player_hp = 100
