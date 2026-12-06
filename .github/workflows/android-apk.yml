@@ -43,7 +43,7 @@ jobs:
       - name: Export Android APK
         run: |
           mkdir -p apk-download
-          "$GODOT_BIN" --headless --path . --export-release "Android" apk-download/ashen-crown.apk
+          "$GODOT_BIN" --headless --path . --export-debug "Android" apk-download/ashen-crown.apk
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
