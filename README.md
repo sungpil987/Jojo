@@ -1,35 +1,26 @@
-# ASHEN CROWN
+# 영어마스터
 
-세븐나이츠 초창기의 수집형 턴제 RPG 구조에서 영감을 받은 Android 전용 가로형 게임 프로토타입입니다. 원작 캐릭터와 원화는 사용하지 않고 독자적인 세계관과 임시 캐릭터 표현으로 구성했습니다.
+기초부터 심화까지 꾸준히 공부하는 Android 영어 학습 앱입니다. 듀오링고의 짧은 학습 흐름과 말해보카식 단어 반복 학습에서 아이디어를 얻었고, 앱·화면·콘텐츠는 독립적으로 구성했습니다.
 
-## 현재 빌드
+## 첫 버전 기능
 
-- Godot 4.7.2 네이티브 Android 앱
-- 가로 전체 화면, 16:9 기준 레이아웃
-- 로비, 모험, 요일 던전, 결투장, 무한의 탑, 영웅 도감
-- 5인 파티, 7개 지역, 영웅 5명과 스킬 설명
-- 3라운드 턴제 전투, 스킬 사용, 배속/자동 토글, 로컬 저장
-- 웹 페이지, WebView, Capacitor 의존성 없음
+- CEFR A1–C2 6개 단계와 12개 순차 학습 유닛
+- 뜻 고르기와 문장 빈칸 문제를 섞은 짧은 레슨
+- 틀린 단어를 더 일찍 다시 보여주는 간격 반복 복습
+- 경험치, 학습 연속일, 유닛 진도와 개인 학습 기록
+- Android 음성 합성으로 영어 단어와 예문 듣기
+- 계정이나 서버 없이 기기에 학습 정보를 저장
 
-## 빌드
+현재 버전은 각 단계의 학습 방식을 확인할 수 있는 시작 콘텐츠를 포함합니다. 코스는 `MainActivity.kt`의 단어 데이터 목록에 새 단어와 예문을 추가해 계속 확장할 수 있습니다. 장기 로드맵은 문법 코스, 듣기 받아쓰기, 발음 평가, 문장 패턴, 대화 시뮬레이션, 사용자 단어장, 백업/기기 동기화 순서입니다. 발음 평가와 동기화는 품질과 운영 비용을 따져 별도 단계로 추가합니다.
 
-Godot 4.7.2 Android export templates와 Android SDK를 설치한 뒤 Godot에서 `Android` 프리셋을 export하거나 다음 명령을 실행합니다.
+## APK 받기
+
+`main` 브랜치에 반영되거나 Actions에서 수동 실행하면 APK가 만들어집니다. GitHub 저장소의 **Actions → Build Android APK → Artifacts → english-master-apk**에서 `app-debug.apk`를 내려받아 Android 기기에 설치할 수 있습니다.
+
+## 로컬 빌드
+
+JDK 17, Android SDK 35, Gradle 8.9 이상이 필요합니다.
 
 ```sh
-godot --headless --path . --editor --quit
-godot --headless --path . --export-release Android apk-download/ashen-crown.apk
+gradle assembleDebug
 ```
-
-GitHub Actions는 `main` 브랜치에 반영될 때 APK를 빌드해 `ashen-crown-apk` artifact로 올립니다.
-
-## 조작
-
-- 아래 탭을 눌러 각 콘텐츠 화면 이동
-- 모험/던전/결투장/무한의 탑에서 전투 시작
-- 전투 화면을 눌러 턴 진행, 오른쪽 버튼으로 스킬 사용
-- 오른쪽 위 버튼으로 자동 전투와 2배속 전환
-- 영웅 도감에서 초상화를 눌러 스킬/설명 보기
-
-폰트: Noto Sans CJK KR, SIL Open Font License 1.1. `Fonts/OFL-LICENSE.txt` 참조.
-
-APK workflow: `.github/workflows/android-apk.yml` runs on pushes to `main` and exports only an Android package.
