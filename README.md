@@ -1,28 +1,33 @@
 # ASHEN CROWN
 
-로비에서 모험, 던전, 결투장, 무한의 탑으로 이동하는 가로 화면 턴제 RPG 프로토타입.
+세븐나이츠 초창기의 수집형 턴제 RPG 구조에서 영감을 받은 Android 전용 가로형 게임 프로토타입입니다. 원작 캐릭터와 원화는 사용하지 않고 독자적인 세계관과 임시 캐릭터 표현으로 구성했습니다.
 
-## 현재 버전
+## 현재 빌드
 
-- 로비와 모험·던전·결투장·무한의 탑 별도 화면
-- 영웅 도감, 등급·속성·이야기·능력치·액티브 2종·패시브 설명
-- 속도순 행동, 기본 공격, 영웅별 스킬, 자동 전투
-- 5인 파티와 콘텐츠별 전투·보상·진행도
-- 승리·패배 처리, 골드 보상, 브라우저 저장
-- 모바일 화면과 Android APK 지원
+- Godot 4.7.2 네이티브 Android 앱
+- 가로 전체 화면, 16:9 기준 레이아웃
+- 로비, 모험, 요일 던전, 결투장, 무한의 탑, 영웅 도감
+- 5인 파티, 7개 지역, 영웅 5명과 스킬 설명
+- 3라운드 턴제 전투, 스킬 사용, 배속/자동 토글, 로컬 저장
+- 웹 페이지, WebView, Capacitor 의존성 없음
 
-## 웹에서 실행
+## 빌드
 
-`index.html`을 브라우저에서 열면 돼. 별도 패키지 설치는 필요 없어.
+Godot 4.7.2 Android export templates와 Android SDK를 설치한 뒤 Godot에서 `Android` 프리셋을 export하거나 다음 명령을 실행합니다.
 
-## Android APK 빌드
+```sh
+godot --headless --path . --editor --quit
+godot --headless --path . --export-release Android apk-download/ashen-crown.apk
+```
 
-`main` 브랜치에 변경사항을 올리면 `.github/workflows/android.yml`이 가로 고정 디버그 APK를 자동 빌드해. GitHub 저장소의 **Actions → Build Android APK**에서 완료된 실행을 열고 `ashen-crown-debug-apk` 아티팩트를 내려받으면 돼. `workflow_dispatch`로도 수동 빌드할 수 있어.
+GitHub Actions는 `main` 브랜치에 반영될 때 APK를 빌드해 `ashen-crown-apk` artifact로 올립니다.
 
-이 APK는 첫 설치·테스트용 디버그 빌드야. 스토어 배포용 서명 APK는 별도의 앱 서명 설정이 필요해.
+## 조작
 
-## GitHub Pages
+- 아래 탭을 눌러 각 콘텐츠 화면 이동
+- 모험/던전/결투장/무한의 탑에서 전투 시작
+- 전투 화면을 눌러 턴 진행, 오른쪽 버튼으로 스킬 사용
+- 오른쪽 위 버튼으로 자동 전투와 2배속 전환
+- 영웅 도감에서 초상화를 눌러 스킬/설명 보기
 
-`.github/workflows/pages.yml`이 웹 버전을 배포해. 배포 주소는 저장소의 **Settings → Pages**에서 확인할 수 있어.
-
-캐릭터와 세계관은 기존 작품의 이름·그림·대사를 사용하지 않는 오리지널 프로토타입이야.
+폰트: Noto Sans CJK KR, SIL Open Font License 1.1. `Fonts/OFL-LICENSE.txt` 참조.
