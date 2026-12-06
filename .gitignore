@@ -1,4 +1,6 @@
-.godot/
-.import/
-apk-download/*.apk
-apk-download/*.zip
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+.DS_Store

@@ -1,53 +1,37 @@
-name: "Build Android APK"
+name: Android APK
 
-'on':
+on:
   push:
-    branches: [main]
+    branches: [main, jojo-silent-camera]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  build-apk:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Set up Java
+      - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v4.0.4
-      - name: Install Android export components
-        run: |
-          yes | sdkmanager --licenses >/dev/null
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.1" "ndk;28.1.13356709" "cmake;3.10.2.4988404"
-      - name: Set up Godot export templates
-        run: |
-          GODOT_VERSION="4.7.2"
-          TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/4.7.2.stable"
-          mkdir -p "$TEMPLATE_DIR"
-          curl -L --fail --retry 3 "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" -o /tmp/godot-templates.tpz
-          unzip -q /tmp/godot-templates.tpz -d /tmp/godot-templates
-          cp /tmp/godot-templates/templates/* "$TEMPLATE_DIR/"
-          curl -L --fail --retry 3 "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" -o /tmp/godot.zip
-          unzip -q /tmp/godot.zip -d /tmp/godot-bin
-          chmod +x /tmp/godot-bin/Godot_v${GODOT_VERSION}-stable_linux.x86_64
-          echo "GODOT_BIN=/tmp/godot-bin/Godot_v${GODOT_VERSION}-stable_linux.x86_64" >> "$GITHUB_ENV"
-      - name: Validate project scripts
-        run: >-
-          "$GODOT_BIN" --headless --path . --editor --quit
-      - name: Export Android APK
-        run: |
-          mkdir -p apk-download
-          "$GODOT_BIN" --headless --path . --export-debug "Android" apk-download/ashen-crown.apk
+        uses: android-actions/setup-android@v3
+      - name: Install Android platform
+        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - name: Build debug APK
+        run: gradle assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: ashen-crown-apk
-          path: apk-download/ashen-crown.apk
+          name: jojo-silent-camera-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-          retention-days: 30

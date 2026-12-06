@@ -1,35 +1,31 @@
-# ASHEN CROWN
+# 조용 카메라 (Jojo Silent Camera)
 
-세븐나이츠 초창기의 수집형 턴제 RPG 구조에서 영감을 받은 Android 전용 가로형 게임 프로토타입입니다. 원작 캐릭터와 원화는 사용하지 않고 독자적인 세계관과 임시 캐릭터 표현으로 구성했습니다.
+기본 촬영 기능을 빠르고 간단하게 쓰도록 만든 안드로이드 카메라 앱입니다. 화면을 탭해 초점을 맞추고, 핀치로 확대·축소할 수 있습니다.
 
-## 현재 빌드
+## 기능
 
-- Godot 4.7.2 네이티브 Android 앱
-- 가로 전체 화면, 16:9 기준 레이아웃
-- 로비, 모험, 요일 던전, 결투장, 무한의 탑, 영웅 도감
-- 5인 파티, 7개 지역, 영웅 5명과 스킬 설명
-- 3라운드 턴제 전투, 스킬 사용, 배속/자동 토글, 로컬 저장
-- 웹 페이지, WebView, Capacitor 의존성 없음
+- 실시간 카메라 미리보기와 고화질 사진 촬영
+- 셔터음 설정: 기기와 지역에서 허용할 때 무음 촬영
+- 시스템 지역 제한이 켜져 있으면 셔터음을 재생하고 앱에서 끄지 못하도록 표시
+- 후면 플래시 자동/켜짐/꺼짐
+- 전면·후면 카메라 전환
+- 3초·10초 촬영 타이머
+- 촬영 사진을 `Pictures/Jojo Camera`에 저장하고 최근 사진 열기
+- 초점 탭 및 핀치 줌
 
-## 빌드
+앱은 카메라 권한만 요청합니다. 사진과 영상은 기기 안에 저장되며 앱 서버로 전송하지 않습니다. 시스템이나 제조사가 강제하는 셔터음을 우회하지 않습니다.
 
-Godot 4.7.2 Android export templates와 Android SDK를 설치한 뒤 Godot에서 `Android` 프리셋을 export하거나 다음 명령을 실행합니다.
+## 개발 및 빌드
+
+- Android Studio / Gradle
+- JDK 17
+- Android SDK 36
+- Android 10 이상 (API 29+)
 
 ```sh
-godot --headless --path . --editor --quit
-godot --headless --path . --export-release Android apk-download/ashen-crown.apk
+gradle assembleDebug
 ```
 
-GitHub Actions는 `main` 브랜치에 반영될 때 APK를 빌드해 `ashen-crown-apk` artifact로 올립니다.
+APK 위치: `app/build/outputs/apk/debug/app-debug.apk`
 
-## 조작
-
-- 아래 탭을 눌러 각 콘텐츠 화면 이동
-- 모험/던전/결투장/무한의 탑에서 전투 시작
-- 전투 화면을 눌러 턴 진행, 오른쪽 버튼으로 스킬 사용
-- 오른쪽 위 버튼으로 자동 전투와 2배속 전환
-- 영웅 도감에서 초상화를 눌러 스킬/설명 보기
-
-폰트: Noto Sans CJK KR, SIL Open Font License 1.1. `Fonts/OFL-LICENSE.txt` 참조.
-
-APK workflow: `.github/workflows/android-apk.yml` runs on pushes to `main` and exports only an Android package.
+GitHub Actions는 `main` 브랜치 푸시와 수동 실행 시 Debug APK를 빌드하고 `jojo-silent-camera-apk` artifact로 업로드합니다.
