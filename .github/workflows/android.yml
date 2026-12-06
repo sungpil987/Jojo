@@ -23,6 +23,8 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Install Android export components
         run: |
@@ -44,7 +46,7 @@ jobs:
           echo "GODOT_BIN=/tmp/godot-bin/Godot_v${GODOT_VERSION}-stable_linux.x86_64" >> "$GITHUB_ENV"
 
       - name: Validate project scripts
-        run: "$GODOT_BIN --headless --path . --editor --quit"
+        run: "$GODOT_BIN" --headless --path . --editor --quit
 
       - name: Export Android APK
         run: |
