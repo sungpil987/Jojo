@@ -142,7 +142,7 @@ class MainActivity : ComponentActivity() {
             gravity = Gravity.CENTER_VERTICAL
         }
         val side = LinearLayout.LayoutParams(0, dp(84), 1f)
-        val left = FrameLayout(this).apply { gravity = Gravity.CENTER }
+        val left = FrameLayout(this)
         galleryThumb = ImageView(this).apply {
             scaleType = ImageView.ScaleType.CENTER_CROP
             background = circleDrawable(Color.argb(95, 255, 255, 255), Color.argb(190, 255, 255, 255), dp(1))
@@ -153,7 +153,7 @@ class MainActivity : ComponentActivity() {
         left.addView(galleryThumb, FrameLayout.LayoutParams(dp(54), dp(54), Gravity.CENTER))
         controls.addView(left, side)
 
-        val center = FrameLayout(this).apply { gravity = Gravity.CENTER }
+        val center = FrameLayout(this)
         shutterButton = FrameLayout(this).apply {
             background = circleDrawable(Color.TRANSPARENT, Color.WHITE, dp(4))
             isClickable = true
@@ -166,7 +166,7 @@ class MainActivity : ComponentActivity() {
         center.addView(shutterButton, FrameLayout.LayoutParams(dp(78), dp(78), Gravity.CENTER))
         controls.addView(center, side)
 
-        val right = FrameLayout(this).apply { gravity = Gravity.CENTER }
+        val right = FrameLayout(this)
         val switch = pillButton("전환").apply { setOnClickListener { switchCamera() } }
         right.addView(switch, FrameLayout.LayoutParams(-2, dp(46), Gravity.CENTER))
         controls.addView(right, side)
@@ -385,7 +385,7 @@ class MainActivity : ComponentActivity() {
                 textSize = 14f
                 setTextColor(white)
                 buttonTintList = android.content.res.ColorStateList.valueOf(lime)
-                text = text
+                this.text = text
                 isChecked = countdownSeconds == value
                 setOnClickListener { countdownSeconds = value }
             }
