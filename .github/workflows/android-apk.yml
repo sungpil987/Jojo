@@ -40,6 +40,9 @@ jobs:
       - name: Validate project scripts
         run: >-
           "$GODOT_BIN" --headless --path . --editor --quit
+      - name: Install Android build template
+        run: >-
+          "$GODOT_BIN" --headless --path . --editor --install-android-build-template
       - name: Export Android APK
         run: |
           mkdir -p apk-download
