@@ -31,3 +31,5 @@ GitHub Actions는 `main` 브랜치에 반영될 때 APK를 빌드해 `ashen-crow
 - 영웅 도감에서 초상화를 눌러 스킬/설명 보기
 
 폰트: Noto Sans CJK KR, SIL Open Font License 1.1. `Fonts/OFL-LICENSE.txt` 참조.
+
+APK workflow: `.github/workflows/android-apk.yml` runs on pushes to `main` and exports only an Android package.
